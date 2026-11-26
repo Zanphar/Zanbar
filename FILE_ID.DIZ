@@ -1,0 +1,20 @@
+ZanBar 1.0.0 - CharlieWARE SOFTWARE
+---------------------------------------------
+A native macOS-style menu bar that sits
+at the top of Windows 10 and 11.
+---------------------------------------------
+FILE:     ZanBar.exe
+PLATFORM: Windows 10/11 x64
+SIZE:     1.8 MB, no runtime, no deps
+BAR:      reserved strip on every monitor
+MENUS:    built for the focused app, with
+          that app's real shortcuts
+EXTRAS:   clock, calendar, Control Center,
+          Spotlight, notification tray
+KEYS:     Ctrl+F2 bar, Ctrl+F8 status,
+          Ctrl+Alt+Space search,
+          Ctrl+Alt+F3 mute microphone
+OPTIONS:  start at login, restart after
+          crash, microphone picker
+LICENCE:  BSD 3-Clause, free and open
+(c) 2026 Charles McDonald
