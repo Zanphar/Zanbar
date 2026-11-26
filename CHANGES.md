@@ -16,9 +16,14 @@ together.
   Other signed-in users' Explorer is left alone, and the action asks for
   confirmation first.
 - **Installer and uninstaller.** `ZanBar-Setup.exe` is one self-contained file
-  that installs ZanBar for the current user, adds a Start menu shortcut and an
-  Installed-apps entry, and carries its uninstaller. Uninstalling removes the
-  program, shortcut, autostart entry, Installed-apps entry and saved settings.
+  that installs ZanBar for the current user or for all users, adds a Start menu
+  shortcut and an Installed-apps entry, and carries its uninstaller. All-users
+  installs go to Program Files and ask Windows for administrator approval;
+  uninstalling removes the program, shortcut, autostart entry, Installed-apps
+  entry and the current account's saved settings. Both programs present a
+  compact window in ZanBar's dark style, with the application icon, the folder
+  being used, the scope choice, and a single primary action instead of a plain
+  system dialog.
 
 ## 1.0.0 - 2026-10-30
 

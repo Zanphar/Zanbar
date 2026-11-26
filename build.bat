@@ -43,7 +43,7 @@ g++ -std=c++20 -O2 -municode -mwindows ^
   -DZANBAR_UNINSTALLER ^
   installer\installer.cpp build\zanbar_uninstall_res.o -o dist\ZanBar-Uninstall.exe ^
   -static -static-libgcc -static-libstdc++ ^
-  -lole32 -luuid -lshell32 -lshlwapi -ladvapi32 -lversion
+  -lgdiplus -lgdi32 -ldwmapi -lole32 -luuid -lshell32 -lshlwapi -ladvapi32 -lversion
 if errorlevel 1 exit /b 1
 
 echo [ZanBar] Compiling installer resources...
@@ -55,7 +55,7 @@ g++ -std=c++20 -O2 -municode -mwindows ^
   -DUNICODE -D_UNICODE -D_WIN32_WINNT=0x0A00 -DNOMINMAX -DWIN32_LEAN_AND_MEAN ^
   installer\installer.cpp build\zanbar_setup_res.o -o dist\ZanBar-Setup.exe ^
   -static -static-libgcc -static-libstdc++ ^
-  -lole32 -luuid -lshell32 -lshlwapi -ladvapi32 -lversion
+  -lgdiplus -lgdi32 -ldwmapi -lole32 -luuid -lshell32 -lshlwapi -ladvapi32 -lversion
 if errorlevel 1 exit /b 1
 
 echo [ZanBar] Built dist\ZanBar-Uninstall.exe and dist\ZanBar-Setup.exe

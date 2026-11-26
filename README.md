@@ -183,18 +183,30 @@ run only the deterministic suite in a headless or unattended session.
 
 `ZanBar-Setup.exe` is self-contained: it carries the application and its
 uninstaller inside itself, so it needs no network connection and no extra
-files. It installs per user into `%LOCALAPPDATA%\Programs\ZanBar`, adds a Start
-menu shortcut and an entry in **Installed apps**, closes a running ZanBar
-before replacing its files, and starts the installed copy. It never asks for
-administrator rights.
+files. It offers two scopes:
+
+- **Just me** installs into `%LOCALAPPDATA%\Programs\ZanBar` and needs no
+  administrator rights.
+- **All users** installs into `%ProgramFiles%\ZanBar` with a shared Start menu
+  shortcut and a machine-wide **Installed apps** entry. Windows asks for
+  administrator approval before Setup continues.
+
+Either way Setup closes a running ZanBar before replacing its files, adds a
+Start menu shortcut and an Installed-apps entry, and starts the installed copy
+for a per-user install. Setup and the uninstaller both show a small window in
+ZanBar's dark style with the application icon, the folder being used, the
+scope choice, and one primary action.
 
 Uninstall from **Installed apps**, or run `ZanBar-Uninstall.exe` in the install
 folder. That removes the program, its Start menu shortcut, autostart entry,
-Installed-apps entry and the settings stored in `HKCU\Software\ZanBar`.
+Installed-apps entry and the settings stored in `HKCU\Software\ZanBar` for the
+current account. Removing an all-users installation asks for administrator
+approval too, and other accounts keep their own saved settings.
 
-Both programs accept `/quiet` for unattended use. Setup and the uninstaller are
-unsigned, so Windows SmartScreen may ask for confirmation the first time they
-run.
+Both programs accept `/quiet` for unattended use. Add `/allusers` to install for
+everyone; that combination must be run as administrator. Setup and the
+uninstaller are unsigned, so Windows SmartScreen may ask for confirmation the
+first time they run.
 
 ## Run
 
