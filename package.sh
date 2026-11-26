@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Builds the release archives. Nothing in dist/release is a bare executable:
-# the portable build and Setup are only distributed inside their ZIP files.
+# Builds the release archives and publishes them with the website. Nothing
+# offered for download is a bare executable: the portable build, Setup and the
+# source tree are only distributed inside ZIP files.
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -24,31 +25,54 @@ fi
 
 STAGE=build/package
 RELEASE=dist/release
-rm -rf "$STAGE" "$RELEASE"
-mkdir -p "$STAGE/portable" "$STAGE/setup" "$RELEASE"
+DOWNLOADS=website/downloads
+rm -rf "$STAGE" "$RELEASE" "$DOWNLOADS"
+mkdir -p "$STAGE/portable" "$STAGE/setup" "$STAGE/source" "$RELEASE" "$DOWNLOADS"
 
+# Portable build: the executable with its readme, licence and change log.
 cp dist/ZanBar.exe "$STAGE/portable/"
 cp README.md LICENSE.md CHANGES.md FILE_ID.DIZ "$STAGE/portable/"
 
+# Installer: the self-contained Setup with the readme and licence.
 cp dist/ZanBar-Setup.exe "$STAGE/setup/"
 cp README.md LICENSE.md "$STAGE/setup/"
 
+# Source: the project, website included but without the published downloads.
+cp -R src installer res tests "$STAGE/source/"
+cp build.sh build.bat test.sh package.sh README.md CHANGES.md FILE_ID.DIZ LICENSE.md \
+  "$STAGE/source/"
+cp -R website "$STAGE/source/website"
+rm -rf "$STAGE/source/website/downloads"
+
 PORTABLE="$RELEASE/ZanBar-$VERSION-windows-x64-portable.zip"
 SETUP="$RELEASE/ZanBar-$VERSION-windows-x64-setup.zip"
+SOURCE="$RELEASE/ZanBar-$VERSION-source.zip"
 
-powershell -NoProfile -Command \
-  "Compress-Archive -Path 'build\\package\\portable\\*' -DestinationPath 'dist\\release\\ZanBar-$VERSION-windows-x64-portable.zip' -Force"
-powershell -NoProfile -Command \
-  "Compress-Archive -Path 'build\\package\\setup\\*' -DestinationPath 'dist\\release\\ZanBar-$VERSION-windows-x64-setup.zip' -Force"
+archive() {
+  local folder=$1 destination=$2
+  powershell -NoProfile -Command \
+    "Add-Type -AssemblyName System.IO.Compression.FileSystem; [IO.Compression.ZipFile]::CreateFromDirectory('build\\package\\$folder', 'dist\\release\\$destination')"
+}
+
+archive portable "ZanBar-$VERSION-windows-x64-portable.zip"
+archive setup "ZanBar-$VERSION-windows-x64-setup.zip"
+archive source "ZanBar-$VERSION-source.zip"
 
 rm -rf "$STAGE"
 
+# The website serves the same archives, so every download link resolves.
+cp "$PORTABLE" "$SETUP" "$SOURCE" "$DOWNLOADS/"
+
 shopt -s nullglob
-bare=("$RELEASE"/*.exe)
-if [ ${#bare[@]} -ne 0 ]; then
-  echo "[ZanBar] Release folder contains a bare executable: ${bare[*]}" >&2
-  exit 1
-fi
+for folder in "$RELEASE" "$DOWNLOADS"; do
+  bare=("$folder"/*.exe)
+  if [ ${#bare[@]} -ne 0 ]; then
+    echo "[ZanBar] $folder contains a bare executable: ${bare[*]}" >&2
+    exit 1
+  fi
+done
 
 echo "[ZanBar] Release archives:"
 ls -l "$RELEASE"
+echo "[ZanBar] Published with the website:"
+ls -l "$DOWNLOADS"

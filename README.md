@@ -165,10 +165,12 @@ To build the release archives:
 ```
 
 That writes `dist/release/ZanBar-<version>-windows-x64-portable.zip` (ZanBar.exe
-with the readme, licence and change log) and
+with the readme, licence and change log),
 `dist/release/ZanBar-<version>-windows-x64-setup.zip` (ZanBar-Setup.exe with the
-readme and licence). The release folder holds only ZIP archives, never bare
-executables, so downloads are always compressed.
+readme and licence), and `dist/release/ZanBar-<version>-source.zip` (the project,
+website and build scripts). The same three archives are copied to
+`website/downloads`, which is what the site serves, so no download is a bare
+executable; both folders hold only ZIP archives.
 
 ## Testing
 
@@ -193,9 +195,10 @@ run only the deterministic suite in a headless or unattended session.
 
 ## Install and uninstall
 
-Release downloads are ZIP archives, not bare executables. Extract
-`ZanBar-<version>-windows-x64-setup.zip` for the installer, or
-`ZanBar-<version>-windows-x64-portable.zip` for the portable build.
+Release downloads are ZIP archives, not bare executables. The website serves
+`ZanBar-<version>-windows-x64-portable.zip` for the portable build,
+`ZanBar-<version>-windows-x64-setup.zip` for the installer, and
+`ZanBar-<version>-source.zip` for the source tree.
 
 `ZanBar-Setup.exe` is self-contained: it carries the application and its
 uninstaller inside itself, so it needs no network connection and no extra

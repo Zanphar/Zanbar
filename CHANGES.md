@@ -15,10 +15,12 @@ together.
   which recovers a stuck taskbar instead of only closing the focused window.
   Other signed-in users' Explorer is left alone, and the action asks for
   confirmation first.
-- **Archive releases.** Builds are distributed as ZIP archives only:
-  `ZanBar-<version>-windows-x64-portable.zip` and
-  `ZanBar-<version>-windows-x64-setup.zip`. The portable executable is not
-  offered as a bare download; `./package.sh` creates both archives.
+- **Archive releases.** The portable build, Setup and the source tree are
+  distributed as ZIP archives only:
+  `ZanBar-<version>-windows-x64-portable.zip`,
+  `ZanBar-<version>-windows-x64-setup.zip` and
+  `ZanBar-<version>-source.zip`. No executable is offered as a bare download;
+  `./package.sh` creates all three and publishes them with the website.
 - **Installer and uninstaller.** `ZanBar-Setup.exe` is one self-contained file
   that installs ZanBar for the current user or for all users, adds a Start menu
   shortcut and an Installed-apps entry, and carries its uninstaller. All-users

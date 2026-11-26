@@ -44,7 +44,7 @@
             Electron, no .NET, no administrator rights.
           </p>
           <div class="hero-actions">
-            <a class="button primary" href="#install">Install ZanBar</a>
+            <a class="button primary" href="#downloads">Download ZanBar</a>
             <a class="button ghost" href="#architecture">How it works</a>
           </div>
           <ul class="badge-row" aria-label="At a glance">
@@ -264,15 +264,27 @@
         <p class="section-intro">
           Downloads are ZIP archives, never bare executables. The Setup archive
           installs for this account or for everyone on the PC; the portable archive
-          holds ZanBar.exe, ready to run from any folder.
+          holds ZanBar.exe, ready to run from any folder; the source archive holds the
+          project and its build scripts.
         </p>
+
+        <div class="download-row" id="downloads">
+          <a class="button primary" href="downloads/ZanBar-1.1.0-windows-x64-portable.zip" download>Portable ZIP</a>
+          <a class="button ghost" href="downloads/ZanBar-1.1.0-windows-x64-setup.zip" download>Installer ZIP</a>
+          <a class="button ghost" href="downloads/ZanBar-1.1.0-source.zip" download>Source ZIP</a>
+          <p class="download-note">
+            Every download is an archive. Extract <code>ZanBar.exe</code> from the
+            portable ZIP, <code>ZanBar-Setup.exe</code> from the installer ZIP, or open
+            the source ZIP for the C++ project, website and build scripts.
+          </p>
+        </div>
 
         <div class="install-grid">
           <article class="install-card">
             <span class="tag">Recommended</span>
             <h3>ZanBar Setup</h3>
             <p>
-              Extract <code>ZanBar-1.1.0-windows-x64-setup.zip</code> and run
+              Download <code>ZanBar-1.1.0-windows-x64-setup.zip</code> and run
               <code>ZanBar-Setup.exe</code>: one self-contained file that carries the
               application and its uninstaller. No network connection and no extra
               files are needed.
