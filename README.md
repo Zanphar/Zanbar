@@ -158,6 +158,18 @@ Both scripts compile the resources, compile every source file, and produce
 C++ runtime and GCC support libraries statically, so they run without MinGW
 DLLs; they use only Windows system DLLs.
 
+To build the release archives:
+
+```bash
+./package.sh
+```
+
+That writes `dist/release/ZanBar-<version>-windows-x64-portable.zip` (ZanBar.exe
+with the readme, licence and change log) and
+`dist/release/ZanBar-<version>-windows-x64-setup.zip` (ZanBar-Setup.exe with the
+readme and licence). The release folder holds only ZIP archives, never bare
+executables, so downloads are always compressed.
+
 ## Testing
 
 From Git Bash or another POSIX shell:
@@ -180,6 +192,10 @@ The live test does not change display modes. Set `ZANBAR_SKIP_LIVE_DISPLAY=1` to
 run only the deterministic suite in a headless or unattended session.
 
 ## Install and uninstall
+
+Release downloads are ZIP archives, not bare executables. Extract
+`ZanBar-<version>-windows-x64-setup.zip` for the installer, or
+`ZanBar-<version>-windows-x64-portable.zip` for the portable build.
 
 `ZanBar-Setup.exe` is self-contained: it carries the application and its
 uninstaller inside itself, so it needs no network connection and no extra
@@ -210,8 +226,9 @@ first time they run.
 
 ## Run
 
-Run `dist/ZanBar.exe`. No installer or administrator rights are required. Quit it
-from the ZanBar menu to release the reserved strip.
+Extract `ZanBar-<version>-windows-x64-portable.zip` and run `ZanBar.exe` from
+any folder, or run the built `dist/ZanBar.exe`. No installer or administrator
+rights are required. Quit it from the ZanBar menu to release the reserved strip.
 
 ZanBar sends standard keyboard shortcuts to the active application. Windows
 prevents a normal-privilege process from sending input to an elevated process, so

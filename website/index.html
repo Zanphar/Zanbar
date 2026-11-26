@@ -262,21 +262,24 @@
         <p class="eyebrow">Install</p>
         <h2>Running in a minute</h2>
         <p class="section-intro">
-          Use the self-contained installer for this account or for everyone on the
-          PC, or run the portable executable straight from any folder.
+          Downloads are ZIP archives, never bare executables. The Setup archive
+          installs for this account or for everyone on the PC; the portable archive
+          holds ZanBar.exe, ready to run from any folder.
         </p>
 
         <div class="install-grid">
           <article class="install-card">
             <span class="tag">Recommended</span>
-            <h3>ZanBar-Setup.exe</h3>
+            <h3>ZanBar Setup</h3>
             <p>
-              One self-contained file: it carries the application and its uninstaller.
-              No network connection and no extra files are needed.
+              Extract <code>ZanBar-1.1.0-windows-x64-setup.zip</code> and run
+              <code>ZanBar-Setup.exe</code>: one self-contained file that carries the
+              application and its uninstaller. No network connection and no extra
+              files are needed.
             </p>
             <ol>
-              <li>Run <code>ZanBar-Setup.exe</code> and choose <strong>Just me</strong> or
-                <strong>All users</strong>.</li>
+              <li>Extract the archive, run <code>ZanBar-Setup.exe</code>, and choose
+                <strong>Just me</strong> or <strong>All users</strong>.</li>
               <li>Just me installs into <code>%LOCALAPPDATA%\Programs\ZanBar</code> with no
                 administrator rights. All users installs into
                 <code>%ProgramFiles%\ZanBar</code> after Windows asks for approval.</li>
@@ -296,13 +299,15 @@
 
           <article class="install-card">
             <span class="tag quiet">Portable</span>
-            <h3>ZanBar.exe</h3>
+            <h3>ZanBar portable</h3>
             <p>
-              The bare executable is portable. Copy it anywhere, run it, and quit from
-              the ZanBar menu to release the reserved strip.
+              The portable build ships only as
+              <code>ZanBar-1.1.0-windows-x64-portable.zip</code>. Extract
+              <code>ZanBar.exe</code>, copy it anywhere, run it, and quit from the
+              ZanBar menu to release the reserved strip.
             </p>
             <ol>
-              <li>Run <code>dist\ZanBar.exe</code>.</li>
+              <li>Extract the portable archive and run <code>ZanBar.exe</code>.</li>
               <li>The bar appears at the top of every display.</li>
               <li>Quit from the ZanBar menu or its tray icon.</li>
             </ol>
@@ -323,6 +328,12 @@
             Both scripts compile the resources, every source file, and produce
             <code>dist/ZanBar.exe</code>, then <code>dist/ZanBar-Uninstall.exe</code>
             and the self-contained <code>dist/ZanBar-Setup.exe</code>.
+          </p>
+          <p>Build the downloadable ZIP archives with:</p>
+          <pre><code>./package.sh</code></pre>
+          <p class="small">
+            They are written to <code>dist/release</code>, which contains only
+            archives and no bare executables.
           </p>
           <p>Run the test suites with:</p>
           <pre><code>./test.sh</code></pre>
@@ -448,7 +459,8 @@
             </div>
             <ul>
               <li><strong>Restart Windows Explorer</strong> from the application menu when an Explorer window is focused.</li>
-              <li><strong>Installer and uninstaller:</strong> one self-contained Setup file, per-user install, Start menu and Installed-apps entries, clean removal.</li>
+              <li><strong>Installer and uninstaller:</strong> one self-contained Setup file, per-user or all-users install, Start menu and Installed-apps entries, clean removal.</li>
+              <li><strong>Archive releases:</strong> the portable build and Setup are distributed only inside ZIP archives.</li>
               <li><strong>Branded setup window</strong> in ZanBar's dark style, with the install folder and a single primary action.</li>
             </ul>
           </article>
