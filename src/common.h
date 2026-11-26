@@ -21,7 +21,7 @@
 namespace wb {
 
 constexpr wchar_t kAppName[] = L"ZanBar";
-constexpr wchar_t kAppVersion[] = L"1.0.0";
+constexpr wchar_t kAppVersion[] = L"1.1.0";
 constexpr wchar_t kBarClass[] = L"ZanBar.MenuBar";
 constexpr wchar_t kOverlayClass[] = L"ZanBar.Overlay";
 constexpr wchar_t kInstanceMutex[] = L"Local\\ZanBar.MenuBar.SingleInstance";

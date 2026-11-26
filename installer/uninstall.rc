@@ -3,8 +3,8 @@
 101 ICON "res/zanbar.ico"
 
 1 VERSIONINFO
-FILEVERSION 1,0,0,0
-PRODUCTVERSION 1,0,0,0
+FILEVERSION 1,1,0,0
+PRODUCTVERSION 1,1,0,0
 FILEFLAGSMASK 0x3fL
 FILEFLAGS 0x0L
 FILEOS 0x40004L
@@ -17,12 +17,12 @@ BEGIN
     BEGIN
       VALUE "CompanyName", "ZanBar"
       VALUE "FileDescription", "ZanBar Uninstaller"
-      VALUE "FileVersion", "1.0.0"
+      VALUE "FileVersion", "1.1.0"
       VALUE "InternalName", "ZanBarUninstall"
       VALUE "LegalCopyright", "Copyright (c) 2026 Charles McDonald / CharlieWARE SOFTWARE. BSD 3-Clause Licence."
       VALUE "OriginalFilename", "ZanBar-Uninstall.exe"
       VALUE "ProductName", "ZanBar"
-      VALUE "ProductVersion", "1.0.0"
+      VALUE "ProductVersion", "1.1.0"
     END
   END
   BLOCK "VarFileInfo"

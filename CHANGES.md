@@ -5,6 +5,21 @@ Notable changes to ZanBar, newest first. ZanBar uses semantic versioning from
 `res/zanbar.rc`, so this file and the binary's version resource are bumped
 together.
 
+## 1.1.0 - 2026-11-26
+
+### Added
+
+- **Restart Windows Explorer.** When a File Explorer window is focused, the
+  application menu offers Restart Windows Explorer next to Quit. It closes the
+  shell and starts it again, so the desktop, taskbar and folder windows reopen,
+  which recovers a stuck taskbar instead of only closing the focused window.
+  Other signed-in users' Explorer is left alone, and the action asks for
+  confirmation first.
+- **Installer and uninstaller.** `ZanBar-Setup.exe` is one self-contained file
+  that installs ZanBar for the current user, adds a Start menu shortcut and an
+  Installed-apps entry, and carries its uninstaller. Uninstalling removes the
+  program, shortcut, autostart entry, Installed-apps entry and saved settings.
+
 ## 1.0.0 - 2026-10-30
 
 First release.
@@ -66,10 +81,6 @@ First release.
   `taskkill /F` - limited to three restarts a minute. A named mutex reports
   whether the helper is alive; when it is not, Settings shows an amber status
   line and a Retry button that restarts it without changing the saved setting.
-- **Installer and uninstaller.** `ZanBar-Setup.exe` is one self-contained file
-  that installs ZanBar for the current user, adds a Start menu shortcut and an
-  Installed-apps entry, and carries its uninstaller. Uninstalling removes the
-  program, shortcut, autostart entry, Installed-apps entry and saved settings.
 - **Display test suite.** Deterministic coverage of monitor connect and
   disconnect, reordering, resolution changes, primary-display switches,
   negative origins and mixed DPI, plus a live test that checks the reserved bar
